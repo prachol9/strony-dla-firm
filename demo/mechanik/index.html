@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warsztat Kowalczyk – mechanik, Kraków Bieżanów</title>
+<meta name="description" content="Naprawy bieżące, wymiana oleju i opon, diagnostyka komputerowa. Wycena przed naprawą, termin zwykle w 2 dni.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --concrete: #e7e5df;
+    --sheet: #fffef8;
+    --overall: #1f4e8c;
+    --overall-dark: #163a69;
+    --signal: #ffcc1a;
+    --oil: #26292e;
+    --grey: #5b6068;
+    --head: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --body: "Barlow", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--concrete); color: var(--oil); font: 400 1.1rem/1.6 var(--body); }
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid var(--overall); outline-offset: 3px; }
+  .demo-note { background: var(--oil); color: #fff; text-align: center; font-size: .85rem; padding: .5rem 1rem; }
+  .wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  .bar { background: var(--overall); color: #fff; }
+  .bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1rem; padding-bottom: 1rem; }
+  .name { font: 800 1.7rem/1 var(--head); text-decoration: none; }
+  .bar .phone { font: 800 1.5rem/1 var(--head); text-decoration: none; background: var(--signal); color: var(--oil); padding: .6rem 1rem; border-radius: .3rem; }
+
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding: 3.5rem 0; align-items: start; }
+  h1 { font: 800 clamp(2.8rem, 7vw, 5.2rem)/.95 var(--head); margin: 0 0 1.25rem; color: var(--overall-dark); }
+  .hero p { margin: 0 0 1.5rem; max-width: 30rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: .75rem; padding: 0; margin: 0; list-style: none; }
+  .facts li { background: var(--sheet); border-left: 6px solid var(--signal); padding: .6rem .9rem; font-weight: 600; }
+
+  /* work order sheet */
+  .order { background: var(--sheet); padding: 1.75rem; border-radius: .3rem; box-shadow: 0 1px 0 #cfccc3, 0 12px 0 -6px #d8d5cc; position: relative; transform: rotate(1.2deg); }
+  .order h2 { font: 800 1.6rem/1 var(--head); margin: 0 0 .25rem; }
+  .order .sub { color: var(--grey); margin: 0 0 1rem; font-size: .95rem; }
+  .order table { width: 100%; border-collapse: collapse; }
+  .order td { padding: .55rem 0; border-bottom: 1px dashed #c9c6bd; vertical-align: top; }
+  .order td:last-child { text-align: right; font: 600 1.15rem/1.3 var(--head); white-space: nowrap; padding-left: 1rem; }
+  .stamp { position: absolute; right: 1.25rem; bottom: -1.4rem; transform: rotate(-9deg); border: 3px solid var(--overall); color: var(--overall); font: 800 1rem/1.1 var(--head); text-align: center; padding: .4rem .7rem; background: var(--sheet); }
+
+  section { padding: 3.5rem 0; }
+  h2.sec { font: 800 clamp(2rem, 4vw, 2.8rem)/1 var(--head); margin: 0 0 1.5rem; color: var(--overall-dark); }
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .steps li { counter-increment: s; background: var(--sheet); padding: 1.25rem; border-top: 6px solid var(--overall); }
+  .steps li::before { content: counter(s); display: block; font: 800 2.4rem/1 var(--head); color: var(--overall); margin-bottom: .5rem; }
+  .steps strong { display: block; font: 800 1.3rem/1.15 var(--head); margin-bottom: .25rem; }
+
+  .contact { background: var(--overall-dark); color: #fff; }
+  .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .contact h2.sec { color: #fff; }
+  .contact table td { padding: .35rem 1.5rem .35rem 0; }
+  .contact .big { font: 800 2.4rem/1 var(--head); color: var(--signal); text-decoration: none; display: inline-block; margin: .5rem 0 1rem; }
+  footer { padding: 1.5rem 0 2.5rem; color: var(--grey); font-size: .95rem; }
+
+  @media (max-width: 800px) {
+    .hero, .contact .wrap { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .order { transform: none; }
+  }
+  @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } .bar .phone { font-size: 1.15rem; } }
+</style>
+</head>
+<body>
+<div class="demo-note">Projekt demonstracyjny. Warsztat Kowalczyk jest firmą fikcyjną.</div>
+<div class="bar"><div class="wrap">
+  <a class="name" href="#">Warsztat Kowalczyk</a>
+  <a class="phone" href="tel:+48123456789">123 456 789</a>
+</div></div>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Mechanik w Bieżanowie, który najpierw dzwoni z wyceną.</h1>
+      <p>Naprawiamy osobówki i małe dostawczaki wszystkich marek. Zanim cokolwiek wymienimy, mówimy, ile to będzie kosztować. Bez niespodzianek przy odbiorze.</p>
+      <ul class="facts">
+        <li>Termin zwykle w 2 dni</li>
+        <li>Diagnostyka komputerowa</li>
+        <li>Części z gwarancją</li>
+      </ul>
+    </div>
+    <div class="order" aria-labelledby="ceny">
+      <h2 id="ceny">Najczęstsze naprawy</h2>
+      <p class="sub">Ceny robocizny, części liczone osobno</p>
+      <table>
+        <tr><td>Wymiana oleju i filtrów</td><td>120 zł</td></tr>
+        <tr><td>Wymiana klocków hamulcowych (oś)</td><td>150 zł</td></tr>
+        <tr><td>Diagnostyka komputerowa</td><td>100 zł</td></tr>
+        <tr><td>Wymiana opon z wyważeniem (4 szt.)</td><td>140 zł</td></tr>
+        <tr><td>Serwis klimatyzacji</td><td>220 zł</td></tr>
+        <tr><td>Wymiana rozrządu</td><td>od 600 zł</td></tr>
+      </table>
+      <div class="stamp">WYCENA<br>PRZED NAPRAWĄ</div>
+    </div>
+  </div>
+
+  <section aria-labelledby="jak">
+    <h2 class="sec" id="jak">Jak wygląda naprawa</h2>
+    <ol class="steps">
+      <li><strong>Telefon</strong>Opisujesz problem, ustalamy termin.</li>
+      <li><strong>Diagnoza</strong>Sprawdzamy auto i szukamy przyczyny.</li>
+      <li><strong>Wycena</strong>Dzwonimy z ceną. Bez Twojej zgody nic nie robimy.</li>
+      <li><strong>Odbiór</strong>Pokazujemy wymienione części i rachunek.</li>
+    </ol>
+  </section>
+</main>
+
+<section class="contact" aria-labelledby="kontakt">
+  <div class="wrap">
+    <div>
+      <h2 class="sec" id="kontakt">Przyjedź albo zadzwoń</h2>
+      <a class="big" href="tel:+48123456789">123 456 789</a>
+      <p>ul. Przykładowa 45, Kraków-Bieżanów<br>Parking dla klientów przed warsztatem.</p>
+    </div>
+    <table aria-label="Godziny otwarcia">
+      <tr><td>Poniedziałek – piątek</td><td>8:00–17:00</td></tr>
+      <tr><td>Sobota</td><td>8:00–13:00</td></tr>
+      <tr><td>Niedziela</td><td>zamknięte</td></tr>
+    </table>
+  </div>
+</section>
+<footer class="wrap">Warsztat Kowalczyk, ul. Przykładowa 45, Kraków</footer>
+</body>
+</html>

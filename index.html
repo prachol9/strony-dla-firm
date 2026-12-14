@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szyld – strony internetowe dla małych firm z Krakowa</title>
+<meta name="description" content="Prosta strona dla zakładu, sklepu lub warsztatu. Gotowa w 5 dni roboczych, od 790 zł. Cennik, godziny i dojazd czytelne na telefonie.">
+<meta property="og:title" content="Szyld – strony internetowe dla małych firm z Krakowa">
+<meta property="og:description" content="Gotowa w 5 dni roboczych, od 790 zł.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stone: #e4e7ea;
+    --ink: #1b1d22;
+    --muted: #4d5560;
+    --ochre: #c9962b;
+    --sage: #6f8c6b;
+    --oxblood: #7a2331;
+    --slate: #34506f;
+    --glass: #f7f8f9;
+    --sign: "Alfa Slab One", Rockwell, serif;
+    --text: "Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--stone); color: var(--ink); font: 400 1.125rem/1.6 var(--text); }
+  a { color: inherit; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--slate); outline-offset: 4px; }
+  .wrap { max-width: 76rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* header */
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 0; }
+  .brand { font: 400 1.75rem/1 var(--sign); text-decoration: none; letter-spacing: .01em; }
+  .brand span { display: inline-block; background: var(--ink); color: var(--glass); padding: .3rem .6rem .35rem; border-radius: .25rem; }
+  .top nav a { text-decoration: none; font-weight: 700; margin-left: 1.5rem; }
+  .top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* intro */
+  .intro { padding: 2.5rem 0 3rem; display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: end; }
+  h1 { font: 400 clamp(2.5rem, 6vw, 4.7rem)/1.02 var(--sign); margin: 0; letter-spacing: -.005em; }
+  .intro p { margin: 0 0 1rem; color: var(--muted); font-size: 1.2rem; max-width: 30rem; }
+  .price-tag { display: inline-flex; align-items: baseline; gap: .5rem; font-weight: 700; flex-wrap: wrap; }
+  .price-tag strong { font: 400 2rem/1 var(--sign); color: var(--oxblood); }
+
+  /* the street: the one bold element on the page */
+  .street-row { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 76rem; margin: 0 auto; padding: 0 1.5rem; }
+  .shop { --wall: var(--ochre); --awn: var(--oxblood); display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: var(--wall); padding: 1.1rem 1.1rem 0; border-left: 6px solid rgba(0,0,0,.12); position: relative; }
+  .shop:first-child { border-left: 0; border-radius: .4rem 0 0 0; }
+  .shop:last-child { border-radius: 0 .4rem 0 0; }
+  .shop.sage { --wall: var(--sage); --awn: var(--slate); }
+  .shop.slate { --wall: var(--slate); --awn: var(--ochre); }
+  .shop::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: .5rem; background: rgba(0,0,0,.18); }
+  .signboard { background: var(--ink); color: var(--glass); font: 400 clamp(1.05rem, 2vw, 1.45rem)/1.1 var(--sign); text-align: center; padding: .7rem .5rem .75rem; border-radius: .2rem; margin-top: .6rem; box-shadow: inset 0 0 0 3px var(--wall), inset 0 0 0 5px rgba(255,255,255,.35); transition: background .2s; }
+  .awning { height: 2.4rem; margin: .7rem -.4rem 0; background: repeating-linear-gradient(90deg, var(--glass) 0 1.6rem, var(--awn) 1.6rem 3.2rem); position: relative; transform-origin: top; border-radius: .2rem .2rem 0 0; }
+  .awning::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.8rem; height: .8rem; background:
+      radial-gradient(circle at .8rem 0, var(--glass) .8rem, transparent .82rem) 0 0 / 3.2rem .8rem repeat-x,
+      radial-gradient(circle at 2.4rem 0, var(--awn) .8rem, transparent .82rem) 0 0 / 3.2rem .8rem repeat-x; }
+  .window { margin-top: 1.4rem; aspect-ratio: 4 / 5; background: var(--glass); border: .55rem solid var(--ink); border-bottom-width: .9rem; position: relative; overflow: hidden; }
+  .window iframe { position: absolute; top: 0; left: 0; width: 390px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .window::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.28) 0 18%, transparent 18% 100%); pointer-events: none; }
+  .plaque { background: var(--glass); margin: 1rem 0 1.2rem; padding: .7rem .9rem; border-radius: .2rem; }
+  .plaque b { display: block; font-size: 1.05rem; }
+  .plaque span { color: var(--muted); font-size: .98rem; }
+  .shop:hover .signboard, .shop:focus-visible .signboard { background: var(--oxblood); }
+  .pavement { height: 2.2rem; background: repeating-linear-gradient(90deg, #b9bec5 0 4.5rem, #a7adb5 4.5rem 4.6rem); border-top: .5rem solid #8d949d; }
+  .street-note { max-width: 76rem; margin: .9rem auto 0; padding: 0 1.5rem; color: var(--muted); font-size: 1rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .awning { animation: unroll .7s cubic-bezier(.2,.9,.25,1.15) both; }
+    .shop:nth-child(2) .awning { animation-delay: .15s; }
+    .shop:nth-child(3) .awning { animation-delay: .3s; }
+    @keyframes unroll { from { transform: scaleY(0); } }
+  }
+
+  /* content sections: quiet */
+  section { padding: 4.5rem 0 0; }
+  h2 { font: 400 clamp(1.9rem, 3.6vw, 2.7rem)/1.08 var(--sign); margin: 0 0 1.75rem; }
+  .menu { width: 100%; border-collapse: collapse; background: var(--glass); border-radius: .4rem; overflow: hidden; }
+  .menu th, .menu td { text-align: left; vertical-align: top; padding: 1.3rem 1.5rem; border-bottom: 1px solid #d3d8de; }
+  .menu tr:last-child th, .menu tr:last-child td { border-bottom: 0; }
+  .menu th { font: 400 1.35rem/1.2 var(--sign); width: 21%; }
+  .menu td.time { color: var(--muted); white-space: nowrap; }
+  .menu td.price { text-align: right; white-space: nowrap; font: 400 1.7rem/1.1 var(--sign); color: var(--oxblood); }
+  .menu small { display: block; color: var(--muted); font: 400 .95rem/1.4 var(--text); }
+  .fine { color: var(--muted); font-size: 1rem; max-width: 52rem; margin: 1rem 0 0; }
+
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: k; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.25rem; }
+  .steps li { counter-increment: k; border-top: 4px solid var(--ink); padding-top: 1rem; }
+  .steps li::before { content: "Krok " counter(k); display: block; font-weight: 700; color: var(--oxblood); margin-bottom: .3rem; }
+  .steps b { display: block; font-size: 1.2rem; margin-bottom: .25rem; }
+  .steps span { color: var(--muted); }
+
+  .faq { max-width: 52rem; }
+  .faq details { border-bottom: 1px solid #c3c9d0; }
+  .faq summary { cursor: pointer; list-style: none; padding: 1.1rem 2.5rem 1.1rem 0; font-weight: 700; font-size: 1.15rem; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: .25rem; top: .75rem; font: 400 1.6rem/1 var(--sign); color: var(--oxblood); transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq p { margin: 0 0 1.2rem; color: var(--muted); }
+
+  .contact { margin-top: 4.5rem; background: var(--ink); color: var(--glass); padding: 4rem 0; }
+  .contact .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+  .contact h2 { margin-bottom: 1rem; }
+  .contact p { color: #c9ced5; margin: 0; max-width: 34rem; }
+  .contact .sign-off { font: 400 clamp(1.6rem, 3vw, 2.2rem)/1.15 var(--sign); color: var(--ochre); }
+  footer { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .95rem; }
+
+  @media (max-width: 900px) {
+    .intro, .contact .wrap { grid-template-columns: 1fr; gap: 1.5rem; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .street-row { grid-template-columns: repeat(3, 82%); overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shop { scroll-snap-align: center; }
+    .menu th, .menu td { display: block; width: auto; padding: .3rem 1.25rem; border: 0; text-align: left; }
+    .menu th { padding-top: 1.25rem; }
+    .menu td.price { text-align: left; padding-bottom: 1.25rem; border-bottom: 1px solid #d3d8de; }
+    .menu tr:last-child td.price { border-bottom: 0; }
+  }
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><span>Szyld</span></a>
+    <nav aria-label="Menu"><a href="#cennik">Cennik</a><a href="#kontakt">Kontakt</a></nav>
+  </header>
+
+  <div class="intro">
+    <h1>Strona internetowa dla małej firmy z Krakowa.</h1>
+    <div>
+      <p>Robię strony dla zakładów, sklepów i warsztatów. Klient znajdzie na niej cennik, godziny otwarcia i dojazd, a na telefonie wszystko jest czytelne.</p>
+      <p class="price-tag">Gotowa w 5 dni roboczych, od <strong>790&nbsp;zł</strong></p>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="street" aria-labelledby="ulica">
+    <h2 id="ulica" style="position:absolute;left:-9999px">Przykładowe strony</h2>
+    <div class="street-row">
+      <a class="shop" href="demo/fryzjer/">
+        <div class="signboard">Salon Lustro</div>
+        <div class="awning" aria-hidden="true"></div>
+        <div class="window"><iframe src="demo/fryzjer/" title="Podgląd strony salonu fryzjerskiego" loading="lazy" tabindex="-1"></iframe></div>
+        <div class="plaque"><b>Salon fryzjerski</b><span>Cennik na samej górze, zespół i dojazd</span></div>
+      </a>
+      <a class="shop sage" href="demo/mechanik/">
+        <div class="signboard">Warsztat Kowalczyk</div>
+        <div class="awning" aria-hidden="true"></div>
+        <div class="window"><iframe src="demo/mechanik/" title="Podgląd strony warsztatu samochodowego" loading="lazy" tabindex="-1"></iframe></div>
+        <div class="plaque"><b>Warsztat samochodowy</b><span>Duży numer telefonu i ceny napraw</span></div>
+      </a>
+      <a class="shop slate" href="demo/piekarnia/">
+        <div class="signboard">Piekarnia Żytnia</div>
+        <div class="awning" aria-hidden="true"></div>
+        <div class="window"><iframe src="demo/piekarnia/" title="Podgląd strony piekarni" loading="lazy" tabindex="-1"></iframe></div>
+        <div class="plaque"><b>Piekarnia</b><span>Godziny wypieków i zamówienia na jutro</span></div>
+      </a>
+    </div>
+    <div class="pavement" aria-hidden="true"></div>
+    <p class="street-note">W oknach działają prawdziwe strony. Kliknij witrynę, żeby otworzyć całość. Firmy są fikcyjne, strony powstały jako przykłady.</p>
+  </div>
+
+  <div class="wrap">
+    <section aria-labelledby="cennik">
+      <h2 id="cennik">Cennik</h2>
+      <table class="menu">
+        <tr><th scope="row">Wizytówka</th><td>Jedna strona: opis firmy, usługi z cenami, godziny, mapa i dane kontaktowe. Wersja na telefon, podstawowe pozycjonowanie w Google, jedna runda poprawek.</td><td class="time">5 dni roboczych</td><td class="price">790 zł</td></tr>
+        <tr><th scope="row">Strona firmowa</th><td>Do pięciu podstron, np. o nas, usługi, galeria, cennik i kontakt. Formularz kontaktowy, pomoc przy wizytówce w Mapach Google, dwie rundy poprawek.</td><td class="time">10 dni roboczych</td><td class="price">1490 zł</td></tr>
+        <tr><th scope="row">Opieka</th><td>Zmieniam ceny, godziny i treści, gdy tylko dasz znać. Do 30 minut zmian w miesiącu i kopia zapasowa strony.</td><td class="time">co miesiąc</td><td class="price">49 zł<small>miesięcznie</small></td></tr>
+      </table>
+      <p class="fine">Domenę, czyli adres strony (ok. 50–100 zł rocznie), kupujesz na siebie, więc zawsze należy do Ciebie. Hosting nic nie kosztuje. Płatność: 30% na start, reszta po akceptacji gotowej strony.</p>
+    </section>
+
+    <section aria-labelledby="jak">
+      <h2 id="jak">Jak to wygląda</h2>
+      <ol class="steps">
+        <li><b>Opis firmy</b><span>Odpowiadasz na 10 krótkich pytań i wysyłasz zdjęcia, mogą być z telefonu.</span></li>
+        <li><b>Pierwsza wersja</b><span>Po 2 dniach dostajesz link i oglądasz stronę u siebie.</span></li>
+        <li><b>Poprawki</b><span>Mówisz, co zmienić, a ja poprawiam.</span></li>
+        <li><b>Start</b><span>Podpinam domenę i zgłaszam stronę do Google.</span></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="pytania">
+      <h2 id="pytania">Częste pytania</h2>
+      <div class="faq">
+        <details><summary>Czy muszę znać się na stronach internetowych?</summary><p>Nie. Wystarczy, że opowiesz o firmie i wyślesz kilka zdjęć. Resztą zajmuję się ja.</p></details>
+        <details><summary>Co, jeśli strona mi się nie spodoba?</summary><p>Przed startem dostajesz podgląd, a poprawki są w cenie. Jeśli pierwsza wersja zupełnie Ci nie pasuje, robię drugą w innym stylu.</p></details>
+        <details><summary>Czy mogę później coś zmienić?</summary><p>Tak. Napisz, co chcesz zmienić, albo wybierz opiekę za 49 zł miesięcznie, wtedy zmiany robię na bieżąco.</p></details>
+        <details><summary>Do kogo należy strona?</summary><p>Do Ciebie. Po zapłacie przekazuję prawa do strony, a domena od początku jest zarejestrowana na Ciebie.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <section class="contact" id="kontakt" aria-labelledby="kontakt-h">
+    <div class="wrap">
+      <div>
+        <h2 id="kontakt-h">Porozmawiajmy o Twojej stronie</h2>
+        <p>Odpowiedz na moją wiadomość w serwisie, w którym jest Twoje zlecenie. Odpiszę w ciągu jednego dnia roboczego z terminem i dokładną ceną.</p>
+      </div>
+      <p class="sign-off">Strona gotowa w 5 dni, od 790&nbsp;zł.</p>
+    </div>
+  </section>
+</main>
+<div class="wrap"><footer>Szyld, strony internetowe dla małych firm. Kraków.</footer></div>
+
+<script>
+  // fit each live preview so a 390px-wide page fills its shop window
+  const fit = () => document.querySelectorAll('.window').forEach(w => {
+    const f = w.querySelector('iframe'); const k = w.clientWidth / 390;
+    f.style.transform = `scale(${k})`; f.style.height = (w.clientHeight / k) + 'px';
+  });
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

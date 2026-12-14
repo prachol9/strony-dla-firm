@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Lustro – fryzjer w Podgórzu, Kraków</title>
+<meta name="description" content="Strzyżenie, koloryzacja i upięcia w Podgórzu. Zapisy telefoniczne, ceny na stronie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fbf9ff;
+    --ink: #221c35;
+    --lilac: #ddd5ff;
+    --cherry: #a3123a;
+    --mist: #5f5878;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --body: "Newsreader", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.15rem/1.65 var(--body); }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--cherry); outline-offset: 3px; }
+  .demo-note { background: var(--ink); color: var(--paper); font: 500 .85rem/1.4 var(--display); text-align: center; padding: .5rem 1rem; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; }
+  .logo { font: 800 1.5rem/1 var(--display); letter-spacing: -.02em; text-decoration: none; }
+  .call { font: 700 1rem/1 var(--display); text-decoration: none; border: 2px solid var(--ink); border-radius: 999px; padding: .7rem 1.1rem; }
+  .call:hover { background: var(--ink); color: var(--paper); }
+
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: end; padding: 2rem 0 4rem; }
+  .hero h1 { font: 800 clamp(3rem, 8vw, 6.5rem)/.92 var(--display); letter-spacing: -.04em; margin: 0 0 1.5rem; }
+  .hero p { max-width: 32rem; margin: 0 0 1.5rem; color: var(--mist); font-size: 1.25rem; }
+  .book { display: inline-block; background: var(--cherry); color: #fff; font: 700 1.05rem/1 var(--display); text-decoration: none; padding: 1rem 1.5rem; border-radius: 999px; }
+  .book:hover { background: var(--ink); }
+
+  /* the mirror: price list in an arched frame */
+  .mirror { background: var(--lilac); border: 3px solid var(--ink); border-radius: 50% 50% 1.5rem 1.5rem / 32% 32% 1.5rem 1.5rem; padding: 5.5rem 2rem 2rem; }
+  .mirror h2 { font: 700 1.6rem/1 var(--display); margin: 0 0 1.25rem; text-align: center; }
+  .prices { list-style: none; margin: 0; padding: 0; }
+  .prices li { display: flex; align-items: baseline; gap: .5rem; padding: .45rem 0; }
+  .prices li::after { content: ""; order: 1; flex: 1; border-bottom: 2px dotted var(--mist); transform: translateY(-.3rem); }
+  .prices span:last-child { order: 2; font: 700 1.05rem/1 var(--display); white-space: nowrap; }
+
+  section { padding: 4rem 0; }
+  section h2.big { font: 800 clamp(2rem, 4.5vw, 3.25rem)/1 var(--display); letter-spacing: -.03em; margin: 0 0 2rem; }
+  .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .person h3 { font: 700 1.35rem/1.2 var(--display); margin: 0 0 .35rem; }
+  .person p { margin: 0; color: var(--mist); }
+  .portrait { aspect-ratio: 4/5; border-radius: 999px 999px 1rem 1rem; margin-bottom: 1rem; background: linear-gradient(160deg, var(--lilac), #b9acf5); display: grid; place-items: center; font: 800 3rem/1 var(--display); color: var(--ink); }
+
+  .visit { border-top: 3px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .hours { width: 100%; border-collapse: collapse; }
+  .hours td { padding: .5rem 0; border-bottom: 1px solid var(--lilac); }
+  .hours td:last-child { text-align: right; font-family: var(--display); font-weight: 700; }
+  .map { min-height: 18rem; border: 3px solid var(--ink); border-radius: 1rem; background:
+      repeating-linear-gradient(0deg, transparent 0 38px, #e9e4ff 38px 40px),
+      repeating-linear-gradient(90deg, transparent 0 38px, #e9e4ff 38px 40px), var(--paper);
+    display: grid; place-items: center; text-align: center; padding: 1rem; }
+  .pin { width: 1.4rem; height: 1.4rem; background: var(--cherry); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); margin: 0 auto .75rem; }
+
+  footer { padding: 2rem 0 3rem; color: var(--mist); font-size: 1rem; }
+
+  @media (max-width: 760px) {
+    .hero, .visit { grid-template-columns: 1fr; }
+    .people { grid-template-columns: 1fr; }
+    .mirror { padding-top: 4rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mirror { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(2rem); } }
+  }
+</style>
+</head>
+<body>
+<div class="demo-note">Projekt demonstracyjny. Salon Lustro jest firmą fikcyjną.</div>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#">Lustro</a>
+    <a class="call" href="tel:+48123456789">Zadzwoń: 123 456 789</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Fryzjer w Podgórzu, bez pośpiechu.</h1>
+        <p>Strzyżemy, farbujemy i upinamy przy Rynku Podgórskim. Każda wizyta zaczyna się od rozmowy przy lustrze, zanim dotkniemy nożyczek.</p>
+        <a class="book" href="tel:+48123456789">Umów wizytę</a>
+      </div>
+      <aside class="mirror" aria-labelledby="cennik">
+        <h2 id="cennik">Cennik</h2>
+        <ul class="prices">
+          <li><span>Strzyżenie damskie</span><span>od 110 zł</span></li>
+          <li><span>Strzyżenie męskie</span><span>70 zł</span></li>
+          <li><span>Koloryzacja</span><span>od 220 zł</span></li>
+          <li><span>Balayage</span><span>od 420 zł</span></li>
+          <li><span>Upięcie okolicznościowe</span><span>180 zł</span></li>
+          <li><span>Strzyżenie dziecięce</span><span>50 zł</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <section aria-labelledby="zespol">
+      <h2 class="big" id="zespol">Kto Cię ostrzyże</h2>
+      <div class="people">
+        <div class="person"><div class="portrait" aria-hidden="true">A</div><h3>Agata</h3><p>Koloryzacja i balayage. Za fotelem od 2011 roku.</p></div>
+        <div class="person"><div class="portrait" aria-hidden="true">M</div><h3>Michał</h3><p>Krótkie męskie cięcia i broda. Przyjmuje też w soboty.</p></div>
+        <div class="person"><div class="portrait" aria-hidden="true">Z</div><h3>Zosia</h3><p>Upięcia ślubne i fryzury na wieczór. Dojazd do klientki w Krakowie.</p></div>
+      </div>
+    </section>
+
+    <section class="visit" aria-labelledby="wizyta">
+      <div>
+        <h2 class="big" id="wizyta">Jak trafić</h2>
+        <p>ul. Przykładowa 12, Kraków-Podgórze<br>Dwie minuty od przystanku Rynek Podgórski.</p>
+        <table class="hours">
+          <caption class="sr-only" style="position:absolute;left:-9999px">Godziny otwarcia</caption>
+          <tr><td>Poniedziałek – piątek</td><td>10:00–19:00</td></tr>
+          <tr><td>Sobota</td><td>9:00–15:00</td></tr>
+          <tr><td>Niedziela</td><td>zamknięte</td></tr>
+        </table>
+      </div>
+      <div class="map" role="img" aria-label="Miejsce na mapę Google z lokalizacją salonu">
+        <div><div class="pin"></div>Tu pojawi się mapa Google</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Salon Lustro, ul. Przykładowa 12, Kraków, tel. 123 456 789</footer>
+</div>
+</body>
+</html>
